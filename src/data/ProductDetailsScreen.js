@@ -4,14 +4,15 @@ import products  from './products'
 function ProductDetailsScreen() {
     const product = products[0]
     const {width} = useWindowDimensions()
+     const addToCart = () => {
+    console.warn('add to cart');};
   return (
     <View>
         <ScrollView>
             <FlatList  
-            data={products}
-            keyExtractor={(item) => item.id}
+            data={product.images}
             renderItem={({item}) => (
-                <Image source={{uri:item.image}} style={{width,aspectRatio : 1}}/>
+                <Image source={{uri:item}} style={{width,aspectRatio : 1}}/>
             )}
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -19,14 +20,15 @@ function ProductDetailsScreen() {
             />
             <View  style={{padding : 20}}>
                 <Text style={styles.title}>{product.name}</Text>
-                <Text style={styles.price}>${product.price}</Text>
+                <Text style={styles.price}>{product.price}$</Text>
                 <Text style={styles.description}>{product.description}</Text>
             </View>
                 
         </ScrollView>
-        <Pressable style={styles.button}>
-            <Text style={styles.buttonText}>Ajouter au panier</Text>
+        <Pressable onPress={addToCart} style={styles.button}>
+            <Text style={styles.buttonText}>Add to cart</Text>
         </Pressable>
+        
     </View>
   );
 }

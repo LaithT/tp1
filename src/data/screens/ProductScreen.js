@@ -1,42 +1,37 @@
-import { FlatList, Image, StyleSheet, View } from "react-native";
-import products from "../products.js";
+import { StyleSheet, Image, FlatList, Pressable } from 'react-native';
+import products from '../products';
 
+const ProductsScreen = ({ navigation }) => {
 
- const ProductScreen = ()  => {
+  const navigation = useNavigation();
   return (
     <FlatList
       data={products}
       numColumns={2}
+      key={2}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={styles.grid}
       renderItem={({ item }) => (
-        <View style={styles.cell}>
-          <Image
-            source={{ uri: item.image }}
-            style={styles.image}
-            resizeMode="contain"
-          />
-        </View>
+        <Pressable
+          onPress={() => navigation.navigate('Product Detail', { id: item.id })}
+          style={styles.itemContainer}
+        >
+          <Image source={{ uri: item.image }} style={styles.image} />
+        </Pressable>
       )}
     />
   );
-}
+};
 
 const styles = StyleSheet.create({
-  grid: {
-    padding: 16,
-    
-  },
-  cell: {
-    width: "50%",
-    height: 230,
-    padding: 8,
-    justifyContent: "center",
+  itemContainer: {
+    flex: 1,
+    maxWidth: '50%',
+    padding: 1,
   },
   image: {
-    width: "100%",
-    height: "100%",
+    width: '100%',
+    aspectRatio: 1,
   },
 });
 
- export default  ProductScreen;
+export default ProductsScreen;
