@@ -1,12 +1,16 @@
 import { NavigationContainer } from "@react-navigation/native";
-import ProductDetailsScreen from "./ProductDetailsScreen";
-import ProductsScreen from "./screens/ProductScreen";
-import ShoppingCart from "./ShoppingCart";
+import ProductDetailsScreen from "./screens/ProductDetailsScreen";
+import ProductsScreen from "./screens/ProductsScreen";
+import ShoppingCart from "./screens/ShoppingCart";
+import cart from "./data/cart";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Pressable, Text } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 
 const Stack = createNativeStackNavigator();
+
+// Number of items shown next to the cart icon
+const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
 const Navigation = () => {
   return (
@@ -23,7 +27,7 @@ const Navigation = () => {
                 hitSlop={10}
               >
                 <FontAwesome5 name="shopping-cart" size={18} color="gray" />
-                <Text style={{ marginLeft: 5, fontWeight: "500" }}>1</Text>
+                <Text style={{ marginLeft: 5, fontWeight: "500" }}>{cartCount}</Text>
               </Pressable>
             ),
           })}

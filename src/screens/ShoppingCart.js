@@ -32,21 +32,28 @@ const ShoppingCartTotals = () => {
 
 const ShoppingCart = () => {
   return (
-    <>
+    <View style={styles.container}>
       <FlatList
         data={cart}
         keyExtractor={(item) => item.product.id}
         renderItem={({ item }) => <CartListItem cartItem={item} />}
         ListFooterComponent={ShoppingCartTotals}
+        contentContainerStyle={styles.listContent}
       />
       <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Checkout</Text>
       </Pressable>
-    </>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  listContent: {
+    paddingBottom: 100,
+  },
   totalsContainer: {
     margin: 20,
     paddingTop: 10,
