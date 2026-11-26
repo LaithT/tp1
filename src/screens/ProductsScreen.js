@@ -1,10 +1,8 @@
 import { StyleSheet, Image, FlatList, Pressable } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
 import { productsSlice } from "../store/productsSlice";
 
-const ProductsScreen = () => {
-  const navigation = useNavigation();
+const ProductsScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const products = useSelector((state) => state.products.products);
 
