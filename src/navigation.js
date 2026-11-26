@@ -31,7 +31,7 @@ const Navigation = () => {
         <Stack.Screen
           name="Product Detail"
           component={ProductDetailsScreen}
-          options={{ presentation: "fullScreenModal" }}
+          options={{ presentation: "modal" }} // "fullScreenModal" not able to go back
         />
         <Stack.Screen name="Cart" component={ShoppingCart} />
       </Stack.Navigator>
